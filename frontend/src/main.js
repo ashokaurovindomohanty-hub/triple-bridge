@@ -1,5 +1,6 @@
 import { ethers } from "ethers";
 import abi from "./abi.json";
+import "./polish.css";
 document.getElementById('root').insertAdjacentHTML('afterbegin', `
 <div class="card" style="text-align:center;margin-bottom:16px">
 <h1 style="background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;color:transparent">⬢ TripleBridge</h1>
