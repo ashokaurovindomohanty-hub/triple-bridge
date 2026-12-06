@@ -48,8 +48,24 @@ const getContract=async()=>{
 };
 const idBytes=(s)=>ethers.id(s);
 document.getElementById('btnA').onclick=async()=>{
- try{ const c=await getContract(); if(!c) return; const id=idBytes(document.getElementById('id').value||"test-id-2"); const amt=document.getElementById('amt').value||100;
- log("Creating A..."); const tx=await c.createReceiptA(id,amt); log("TX A: "+tx.hash); await tx.wait(); log("A confirmed"); document.getElementById('sA').textContent="● done ✓"; }catch(e){log("ERR A: "+e.message.slice(0,300))}
+  try{
+    const c=await getContract();
+    if(!c) return;
+    let raw=document.getElementById('id').value;
+    if(!raw || raw.includes('test-')){
+      raw = await getQuantumId();
+      document.getElementById('id').value = raw;
+      log("Quantum ID: "+raw);
+    }
+    const id=idBytes(raw);
+    const amt=document.getElementById('amt').value||100;
+    log("Creating A...");
+    const tx=await c.createReceiptA(id,amt);
+    log("TX A: "+tx.hash);
+    await tx.wait();
+    log("A confirmed");
+    document.getElementById('sA').textContent="● done ✓";
+  }catch(e){log("ERR A: "+e.message.slice(0,300))}
 };
 document.getElementById('btnB').onclick=async()=>{
  try{ const c=await getContract(); if(!c) return; const id=idBytes(document.getElementById('id').value||"test-id-1");
