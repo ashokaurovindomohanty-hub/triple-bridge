@@ -62,3 +62,20 @@ document.getElementById('btnV').onclick=async()=>{
  try{ const id=idBytes(document.getElementById('id').value||"test-id-1"); const c=new ethers.Contract(ADDR, abi, provider);
  const v=await c.verify(id); log("Verify: "+v); }catch(e){log("ERR V: "+e.message.slice(0,300))}
 };
+// Step3: Tx history + Verify badge + Share
+const logBox = document.createElement('div');
+logBox.className='card';
+logBox.style.marginTop='16px';
+logBox.innerHTML=`<b>Tx History</b> <span id="verifyBadge" style="margin-left:8px;padding:4px 8px;border-radius:20px;background:#22d3ee;color:#001">Verify: pending</span><div id="txList" style="margin-top:10px;font-size:13px;opacity:.8">No tx yet — do A→B→C</div><button class="btn" id="shareBtn" style="margin-top:10px">Copy & Share Receipt</button>`;
+document.getElementById('root').appendChild(logBox);
+document.getElementById('shareBtn').onclick=()=>{
+  const txt=`TripleReceiptBridge Sepolia 0xd7278b29D1858BB4047e39d05B3AE0d1FbFE9E7B receipt:${document.querySelector('input')?.value||'test-id-2'}`;
+  navigator.clipboard.writeText(txt); alert('Copied: '+txt);
+};
+// Auto badge update - call after Verify
+window.setVerifyBadge=(ok)=>{
+  const b=document.getElementById('verifyBadge');
+  b.textContent= ok ? '✓ Verified' : '✗ Not verified';
+  b.style.background= ok ? '#22c55e' : '#ef4444';
+  b.classList.add('badge-verify');
+};
