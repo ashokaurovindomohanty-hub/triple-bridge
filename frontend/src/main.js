@@ -1,3 +1,4 @@
+import { getQuantumId } from "./quantum.js";
 import { ethers } from "ethers";
 import abi from "./abi.json";
 import "./polish.css";
@@ -79,3 +80,15 @@ window.setVerifyBadge=(ok)=>{
   b.style.background= ok ? '#22c55e' : '#ef4444';
   b.classList.add('badge-verify');
 };
+const qBtn = document.createElement('button');
+qBtn.className = 'btn';
+qBtn.textContent = '⚛️ Get Quantum ID';
+qBtn.onclick = async () => {
+  qBtn.textContent = 'Fetching...';
+  const id = await getQuantumId();
+  const inp = document.querySelector('input');
+  if(inp) inp.value = id;
+  alert('Quantum ID: ' + id);
+  qBtn.textContent = '⚛️ Get Quantum ID';
+};
+document.getElementById('root').appendChild(qBtn);
