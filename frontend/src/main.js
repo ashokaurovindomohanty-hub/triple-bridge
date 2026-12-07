@@ -8,7 +8,7 @@ document.getElementById('root').insertAdjacentHTML('afterbegin', `
 <button id="qbtn" style="margin-top:10px;padding:8px 14px;border-radius:8px;background:linear-gradient(90deg,#00eaff,#8a2be2);color:white;border:none">⚛️ Get Quantum ID</button><div id="qlog"></div><p>A → B → C Receipt Bridge • Sepolia LIVE</p>
 </div>
 `);
-const ADDR="0xd7278b29D1858BB4047e39d05B3AE0d1FbFE9E7B";
+document.getElementById("qbtn").onclick=async()=>{document.getElementById("qlog").innerText=await getQuantumId()}; const ADDR="0xd7278b29D1858BB4047e39d05B3AE0d1FbFE9E7B";
 const RPC="https://ethereum-sepolia-rpc.publicnode.com";
 document.body.innerHTML=`<style>
 *{box-sizing:border-box}body{margin:0;background:#0a0f1e;color:#e6edff;font-family:Inter,system-ui}
