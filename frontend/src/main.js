@@ -5,7 +5,7 @@ import "./polish.css";
 document.getElementById('root').insertAdjacentHTML('afterbegin', `
 <div class="card" style="text-align:center;margin-bottom:16px">
 <h1 style="background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;color:transparent">⬢ TripleBridge</h1>
-<p>A → B → C Receipt Bridge • Sepolia LIVE</p>
+<button id="qbtn" style="margin-top:10px;padding:8px 14px;border-radius:8px;background:linear-gradient(90deg,#00eaff,#8a2be2);color:white;border:none">⚛️ Get Quantum ID</button><div id="qlog"></div><p>A → B → C Receipt Bridge • Sepolia LIVE</p>
 </div>
 `);
 const ADDR="0xd7278b29D1858BB4047e39d05B3AE0d1FbFE9E7B";
